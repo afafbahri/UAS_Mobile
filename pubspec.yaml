@@ -1,5 +1,5 @@
 name: katalog_buku
-description: Aplikasi Katalog Buku (PageUp) untuk UAS Mobile Programming - dengan API Gutendex
+description: Aplikasi Katalog Buku (PageUp) untuk UAS Mobile Programming
 
 publish_to: 'none'
 version: 2.0.0+2  # Updated version
