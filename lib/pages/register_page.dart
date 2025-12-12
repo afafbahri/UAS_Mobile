@@ -9,52 +9,36 @@ class RegisterPage extends StatefulWidget {
 }
 
 class _RegisterPageState extends State<RegisterPage> {
-  final _formKey = GlobalKey<FormState>();
-  String _email = '';
-  String _password = '';
-  String _name = '';
+  final nameC = TextEditingController();
+  final emailC = TextEditingController();
+  final passC = TextEditingController();
 
-  Future<void> _register() async {
-    if (!_formKey.currentState!.validate()) return;
-    _formKey.currentState!.save();
-
-    final prefs = await SharedPreferences.getInstance();
-    final accounts = prefs.getStringList('accounts') ?? [];
-
-    // Cek duplicate email
-    final exists = accounts.any((a) => a.split('|')[0] == _email);
-    if (exists) {
-      if (!mounted) return;
-      showDialog(
-        context: context,
-        builder: (_) => AlertDialog(
-          title: const Text('Gagal'),
-          content: const Text('Email sudah terdaftar.'),
-          actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('OK'))],
-        ),
-      );
+  Future<void> register() async {
+    if (nameC.text.isEmpty || emailC.text.isEmpty || passC.text.isEmpty) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text("Isi semua data")));
       return;
     }
 
-    // Simpan dalam format "email|password|name"
-    accounts.add("$_email|$_password|$_name");
-    await prefs.setStringList('accounts', accounts);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString("registered_name", nameC.text);
+    await prefs.setString("registered_email", emailC.text);
+    await prefs.setString("registered_password", passC.text);
 
-    if (!mounted) return;
+    // Pop-up sukses
     showDialog(
       context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
+      builder: (_) => AlertDialog(
         title: const Text("Registrasi Berhasil"),
-        content: const Text("Akun berhasil dibuat, silakan login."),
+        content: const Text("Akun Anda telah dibuat. Silakan login kembali."),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.pop(context); // tutup dialog
-              Navigator.pop(context); // kembali ke login
+              Navigator.pop(context); // kembali ke login page
             },
             child: const Text("OK"),
-          )
+          ),
         ],
       ),
     );
@@ -62,39 +46,86 @@ class _RegisterPageState extends State<RegisterPage> {
 
   @override
   Widget build(BuildContext context) {
+    const navy = Color(0xFF0A2647);
+
     return Scaffold(
-      appBar: AppBar(title: const Text("Daftar Akun")),
+      appBar: AppBar(title: const Text("Register")),
       body: Padding(
         padding: const EdgeInsets.all(20),
-        child: Form(
-          key: _formKey,
-          child: ListView(
-            children: [
-              TextFormField(
-                decoration: const InputDecoration(labelText: "Nama Lengkap"),
-                validator: (v) => (v == null || v.isEmpty) ? "Nama wajib diisi" : null,
-                onSaved: (v) => _name = v!.trim(),
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                decoration: const InputDecoration(labelText: "Email"),
-                validator: (v) => (v == null || v.isEmpty) ? "Email wajib diisi" : null,
-                onSaved: (v) => _email = v!.trim(),
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                decoration: const InputDecoration(labelText: "Password"),
-                obscureText: true,
-                validator: (v) => (v == null || v.length < 4) ? "Minimal 4 karakter" : null,
-                onSaved: (v) => _password = v!.trim(),
-              ),
-              const SizedBox(height: 20),
-              ElevatedButton(
-                onPressed: _register,
-                style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 48)),
-                child: const Text("Daftar"),
-              ),
-            ],
+        child: Center(
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                const Text(
+                  "Buat Akun Baru",
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: navy,
+                  ),
+                ),
+                const SizedBox(height: 30),
+
+                // NAMA
+                TextField(
+                  controller: nameC,
+                  decoration: InputDecoration(
+                    labelText: "Nama Lengkap",
+                    filled: true,
+                    fillColor: Colors.blue.shade50,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 15),
+
+                // EMAIL
+                TextField(
+                  controller: emailC,
+                  decoration: InputDecoration(
+                    labelText: "Email",
+                    filled: true,
+                    fillColor: Colors.blue.shade50,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 15),
+
+                // PASSWORD
+                TextField(
+                  controller: passC,
+                  obscureText: true,
+                  decoration: InputDecoration(
+                    labelText: "Password",
+                    filled: true,
+                    fillColor: Colors.blue.shade50,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 30),
+
+                ElevatedButton(
+                  onPressed: register,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: navy,
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size(double.infinity, 48),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text("Register"),
+                ),
+              ],
+            ),
           ),
         ),
       ),

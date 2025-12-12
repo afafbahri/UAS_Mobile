@@ -1,10 +1,10 @@
 class Book {
-  final int id;
+  final String id;
   final String title;
   final String author;
   final String category;
   final String description;
-  final String imageUrl;
+  final String thumbnail;
 
   Book({
     required this.id,
@@ -12,17 +12,27 @@ class Book {
     required this.author,
     required this.category,
     required this.description,
-    required this.imageUrl,
+    required this.thumbnail,
   });
 
   factory Book.fromJson(Map<String, dynamic> json) {
+    final volumeInfo = json['volumeInfo'] ?? {};
+
     return Book(
-      id: json['id'],
-      title: json['title'],
-      author: json['author'],
-      category: json['category'],
-      description: json['description'],
-      imageUrl: json['imageUrl'],
+      id: json['id'] ?? '',
+      title: volumeInfo['title'] ?? 'No Title',
+      author: (volumeInfo['authors'] != null && volumeInfo['authors'].isNotEmpty)
+          ? volumeInfo['authors'][0]
+          : 'Unknown Author',
+      category: (volumeInfo['categories'] != null &&
+          volumeInfo['categories'].isNotEmpty)
+          ? volumeInfo['categories'][0]
+          : 'Uncategorized',
+      description: volumeInfo['description'] ?? 'No Description Available.',
+      thumbnail: (volumeInfo['imageLinks'] != null &&
+          volumeInfo['imageLinks']['thumbnail'] != null)
+          ? volumeInfo['imageLinks']['thumbnail']
+          : 'https://via.placeholder.com/150x200.png?text=No+Image',
     );
   }
 }

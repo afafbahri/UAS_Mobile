@@ -1,7 +1,8 @@
 name: katalog_buku
-description: Aplikasi Katalog Buku (PageUP) untuk UTS Mobile Programming
+description: Aplikasi Katalog Buku (PageUp) untuk UAS Mobile Programming - dengan API Gutendex
+
 publish_to: 'none'
-version: 1.0.0+1
+version: 2.0.0+2  # Updated version
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -9,9 +10,24 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+
+  # UI Dependencies
   cupertino_icons: ^1.0.2
-  shared_preferences: ^2.2.3
   google_fonts: ^5.0.0
+
+  # Local Storage (untuk wishlist & auth)
+  shared_preferences: ^2.2.3
+
+  # NEW: HTTP & API Dependencies
+  http: ^1.2.0                    # Untuk HTTP requests ke API
+
+  # NEW: State Management
+  provider: ^6.1.1
+
+  # NEW: Additional Helper Packages
+  cached_network_image: ^3.3.1    # Cache images dari API
+  shimmer: ^3.0.0                 # Loading animation yang smooth
+  intl: ^0.19.0                   # Format date & number
 
 dev_dependencies:
   flutter_test:
@@ -22,5 +38,3 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/data/books.json
-    - assets/images/
