@@ -1,11 +1,6 @@
-```markdown
-# 📚 PageUp — Aplikasi Katalog Buku (Flutter + REST API)
+#  PageUp — Aplikasi Katalog Buku (Flutter + REST API)
 
-PageUp adalah aplikasi katalog buku digital yang dikembangkan menggunakan **Flutter** dan terintegrasi dengan **Google Books API** sebagai sumber data utama. Aplikasi ini memungkinkan pengguna untuk mencari buku, melihat detail informasi, serta menyimpan buku favorit ke dalam wishlist pribadi.
-
-Aplikasi ini merupakan pengembangan lanjutan dari proyek UTS, di mana seluruh data kini diambil secara real-time dari internet menggunakan protokol HTTP.
-
----
+PageUp adalah aplikasi katalog buku digital yang dikembangkan menggunakan Flutter dan terintegrasi dengan Google Books API sebagai sumber data utama. Aplikasi ini memungkinkan pengguna untuk mencari buku, melihat detail informasi, serta menyimpan buku favorit ke dalam wishlist pribadi.
 
 ## 🚀 Fitur Utama
 
@@ -15,7 +10,7 @@ Aplikasi ini merupakan pengembangan lanjutan dari proyek UTS, di mana seluruh da
 - **Logout**: Menghapus session pengguna.
 
 ### 🏠 Home Page
-- Menampilkan **buku best seller** (diambil dari Google Books API).
+- Menampilkan buku best seller (diambil dari Google Books API).
 - Tautan cepat menuju halaman Explore & Wishlist.
 
 ### 🔍 Explore Page (Search)
@@ -31,32 +26,31 @@ Aplikasi ini merupakan pengembangan lanjutan dari proyek UTS, di mana seluruh da
 - Menampilkan informasi lengkap buku (judul, penulis, deskripsi, gambar).
 - Dapat menambahkan/hapus buku dari wishlist.
 
----
-
 ## 🌐 API yang Digunakan
 Aplikasi ini menggunakan API publik berikut:
 
 ### **Google Books API**
 Base URL:
+```bash
+https://www.googleapis.com/books/v1/volumes
 ```
-
-[https://www.googleapis.com/books/v1/volumes](https://www.googleapis.com/books/v1/volumes)
-
-```
-
 Endpoint yang digunakan:
-| Kebutuhan | Endpoint |
-|----------|----------|
-| Search buku | `GET /?q={query}` |
-| Best seller | `GET /?q=bestseller` |
-| Detail buku | `GET /{id}` |
-
----
+- **Search buku**:
+```bash
+https://www.googleapis.com/books/v1/volumes?q={query}
+```
+- **Best seller**:
+```bash
+https://www.googleapis.com/books/v1/volumes?q=fiction
+```
+- **Detail buku**: GET /{id}
+```bash
+https://www.googleapis.com/books/v1/volumes?q={id}
+```
 
 ## 📁 Struktur Folder
 
 ```
-
 lib/
 ├── main.dart
 ├── models/
@@ -65,44 +59,33 @@ lib/
 │    ├── login_page.dart
 │    ├── register_page.dart
 │    ├── home_page.dart
+│    ├── home_wrapper.dart
 │    ├── explore_page.dart
 │    ├── wishlist_page.dart
 │    └── book_detail_page.dart
-└── services/
-└── book_service.dart
-
+├── services/
+│    └── book_service.dart
+├── widgets/
+     └── book_cards.dart
 ```
-
----
 
 ## ⚙️ Cara Menjalankan Aplikasi
 
-1. **Clone repository**
-```
+### Prasyarat
+- Flutter SDK (>= 3.10.0)
+- Dart SDK
+- Android Studio / VS Code dengan Flutter plugin
 
-git clone [https://github.com/username/pageup.git](https://github.com/username/pageup.git)
+1. **Clone atau download project**
 
-```
-2. **Masuk ke folder proyek**
-```
-
-cd pageup
-
-```
-3. **Install dependencies**
-```
-
+2. **Install dependencies**
+```bash
 flutter pub get
-
 ```
-4. **Jalankan aplikasi**
-```
-
+3. **Jalankan aplikasi**
+```bash
 flutter run
-
 ```
-
----
 
 ## 📱 Cara Menggunakan Aplikasi
 
@@ -117,15 +100,11 @@ flutter run
 7. Tekan ikon **bookmark** untuk menambahkan ke **Wishlist**.
 8. Masuk ke halaman **Wishlist** untuk melihat buku favorit Anda.
 
----
-
 ## 🛠 Teknologi yang Digunakan
 
-- **Flutter 3.x**
+- **Flutter**
 - **Dart**
 - **HTTP package (`http`)**
 - **SharedPreferences**
 - **Google Books API**
 - **State Management: setState() + FutureBuilder**
-
-Jika kamu ingin aku buatkan **laporan UAS versi PDF**, **diagram arsitektur**, atau **alur data API**, tinggal bilang saja!
